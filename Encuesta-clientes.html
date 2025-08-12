@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encuesta - ¿Qué perfume es para vos?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header style="text-align: center; margin-bottom: 20px;">
+  <img src= "Dessire.png" alt="Dessire Perfumes" style="height: 200px; display: block; margin: 0 auto 10px;" />
+  <h1 style="color: white;"> Encontrá tu perfume ideal</h1>
+</header>
+
+  <form id="perfumeForm">
+    <label for="fragancia">Fragancia:</label>
+    <select id="fragancia">
+      <option value="">Seleccioná...</option>
+      <option value="masculina">Masculina</option>
+      <option value="femenina">Femenina</option>
+    </select>
+
+    <label for="estacion">Estación del año:</label>
+    <select id="estacion">
+      <option value="">Seleccioná...</option>
+      <option value="verano">Verano</option>
+      <option value="otono">Otoño</option>
+      <option value="primavera">Primavera</option>
+      <option value="invierno">Invierno</option>
+    </select>
+
+    <label for="ocasion">Ocasión de uso:</label>
+    <select id="ocasion">
+      <option value="">Seleccioná...</option>
+      <option value="dia">Día a día</option>
+      <option value="noche">Para la noche</option>
+    </select>
+
+    <label for="aroma">Tipo de aroma:</label>
+    <select id="aroma"></select>
+
+    <button type="submit">Ver recomendación</button>
+  </form>
+
+  <div class="result" id="resultado"></div>
+
+  <script>
+    const perfumes = [
+      {
+        nombre: "Azzaro The Night Time",
+        tipo: "masculina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["fresco", "amaderado", "citrico"],
+		precio: 80
+      },
+      {
+        nombre: "Carolina Herrera 212 Vip",
+        tipo: "masculina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["fresco", "aromatico", "vodka"],
+		precio: 85.2
+      },
+      {
+        nombre: "Dior Sauvage",
+        tipo: "masculina",
+        estacion: ["verano", "primavera", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["fresco", "ambar", "citrico"],
+		precio: 116.5
+      },
+      {
+        nombre: "Dior Fahrenheit",
+        tipo: "masculina",
+        estacion: ["invierno"],
+        ocasion: ["noche"],
+        aromas: ["ambar", "balsamico", "ahumado"],
+		precio: 114 
+      },
+	    {
+        nombre: "Carolina Herrera 212 Vip Black Elixir",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño"],
+        ocasion: ["noche"],
+        aromas: ["avainillado", "lavanda", "dulce"],
+		precio: 88.5
+      },
+	    {
+        nombre: "Carolina Herrera Bad Boy Cobalt Elixir",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño", "primavera"],
+        ocasion: ["dia", "noche"],
+        aromas: ["fresco", "avainillado", "terroso"],
+		precio: 85 
+      },
+	      {
+        nombre: "Carolina Herrera Bad Boy Extreme",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño"],
+        ocasion: ["noche"],
+        aromas: ["ambar", "calido", "cacao"],
+		precio: 101.5 
+      },
+	   {
+        nombre: "Carolina Herrera Bad Boy",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño"],
+        ocasion: ["noche"],
+        aromas: ["freco", "calido", "cacao"],
+		precio: 86 
+      },
+      {
+        nombre: "Dolce Gabbana Pour Homme",
+        tipo: "masculina",
+        estacion: ["primavera", "verano", "otoño"],
+        ocasion: ["dia"],
+        aromas: ["citrico", "fresco", "lavanda"],
+		precio: 83.7
+      },
+	  {
+        nombre: "Givenchy Gentleman",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño", "primavera"],
+        ocasion: ["dia", "noche"],
+        aromas: ["calido", "amaderado", "pachuli"],
+		precio: 94.5 
+      },
+      {
+        nombre: "Jean Paul Gaultier Le Beau Paradise Garden",
+        tipo: "masculina",
+        estacion: ["verano"],
+        ocasion: ["dia"],
+        aromas: ["coco", "dulce", "avainillado"],
+		precio: 112.3
+      },
+	 {
+        nombre: "Jean Paul Gaultier Le Male Elixir",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño"],
+        ocasion: ["noche"],
+        aromas: ["dulce", "amielado", "avainillado"],
+		precio: 117
+      },
+      {
+        nombre: "Jean Paul Gaultier Le Male",
+        tipo: "masculina",
+        estacion: ["invierno", "primavera", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["avainillado", "lavanda", "fresco"],
+		precio: 91.5
+      },
+         {
+        nombre: "Paco Rabanne Phatom",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño", "primavera", "verano"],
+        ocasion: ["dia", "noche"],
+        aromas: ["avainillado", "citrico", "lavanda"],
+		precio: 90.5 
+      },
+	   {
+        nombre: "Paco Rabanne Invictus",
+        tipo: "masculina",
+        estacion: ["invierno", "otoño", "primavera"],
+        ocasion: ["dia", "noche"],
+        aromas: ["citrico", "marino", "fresco"],
+		precio: 75 
+      },
+	   {
+        nombre: "Paco Rabanne One Million",
+        tipo: "masculina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["canela", "citrico", "calido"],
+		precio: 74 
+      },
+      {
+        nombre: "Polo Blue",
+        tipo: "masculina",
+        estacion: ["verano", "primavera"],
+        ocasion: ["dia"],
+        aromas: ["acuatico", "ozonico", "fresco"],
+		precio: 98.5
+      },
+      {
+        nombre: "Versace Dylan Blue Pour Homme",
+        tipo: "masculina",
+        estacion: ["verano", "primavera", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["ambar", "citrico", "fresco"],
+		precio: 94.2
+      },
+      {
+        nombre: "Versace Pour Homme",
+        tipo: "masculina",
+        estacion: ["verano", "primavera"],
+        ocasion: ["dia"],
+        aromas: ["citrico", "floral", "fresco"],
+		precio: 80
+      },
+      {
+        nombre: "YSL Kouros",
+        tipo: "masculina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["almizclado", "animalico", "aromatico"],
+		precio: 86.7
+      },
+	  {
+        nombre: "Carolina Herrera Good Girl",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["dulce", "floral", "calido"],
+		precio: 105
+      },
+	  {
+        nombre: "Carolina Herrera Good Girl Supreme",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["floral", "avainillado", "afrutado"],
+		precio: 103
+      },
+	  {
+        nombre: "Carolina Herrera Very Good Girl",
+        tipo: "femenina",
+        estacion: ["verano", "primavera", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["afrutado", "rosas", "fresco"],
+		precio: 110
+      },
+	  {
+        nombre: "Carolina Herrera 212 Vip Rose Elixir",
+        tipo: "femenina",
+        estacion: ["primavera", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["afrutado", "floral", "amizclado"],
+		precio: 98
+      },
+	  {
+        nombre: "Carolina Herrera 212 Vip Rose",
+        tipo: "femenina",
+        estacion: ["verano", "primavera", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["afrutado", "floral", "amizclado"],
+		precio: 83.5
+      },
+	   {
+        nombre: "Chanel N°5",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["amaderado", "floral", "fresco"],
+		precio:158
+      },
+	   {
+        nombre: "Dior Poison Hypnotic",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["avainillado", "dulce", "almendrado"],
+		precio: 73.6
+      },
+	   {
+        nombre: "Dior J'adore",
+        tipo: "femenina",
+        estacion: ["primavera"],
+        ocasion: ["dia"],
+        aromas: ["floral", "afrutado", "dulce"],
+		precio: 129
+      },
+	   {
+        nombre: "Dolce Gabbana Light Blue",
+        tipo: "femenina",
+        estacion: ["verano"],
+        ocasion: ["dia"],
+        aromas: ["citrico", "amaderado", "fresco"],
+		precio:73.6
+      },
+	   {
+        nombre: "Dolce Gabbana The One Desire",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["caramelo", "avainillado", "floral"],
+		precio: 135.2
+      },
+	   {
+        nombre: "Dolce Gabbana The One",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["afrutado", "floral", "avainillado"],
+		precio: 109
+      },
+	  {
+        nombre: "Jean Paul Gaultier Scandal",
+        tipo: "femenina",
+        estacion: ["invierno", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["amielado", "dulce", "floral"],
+		precio: 104.5
+      },
+	  	  {
+        nombre: "Jean Paul Gaultier Classique",
+        tipo: "femenina",
+        estacion: ["invierno", "otoño"],
+        ocasion: ["dia", "noche"],
+        aromas: ["floral", "dulce", "atalcado"],
+		precio: 90.5
+      },
+	   {
+        nombre: "Jean Paul Gaultier La Belle Le Parfum",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["noche"],
+        aromas: ["avainillado", "dulce", "afrutado"],
+		precio:136.7
+      },
+	   {
+        nombre: "Paco Rabanne Lady Million",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["floral", "dulce", "amielado"],
+		precio: 92.5
+      },
+	   {
+        nombre: "Paco Rabanne Lady Million Fabulous",
+        tipo: "femenina",
+        estacion: ["otoño", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["avainillado", "floral", "dulce"],
+		precio: 89.6
+      },
+	   {
+        nombre: "Paco Rabanne Olympea",
+        tipo: "femenina",
+        estacion: ["otoño", "primavera", "verano", "invierno"],
+        ocasion: ["dia", "noche"],
+        aromas: ["avainillado", "salado", "floral"],
+		precio: 97
+      },
+	   {
+        nombre: "Paco Rabanne Olympea Blossom",
+        tipo: "femenina",
+        estacion: ["verano", "primavera"],
+        ocasion: ["dia"],
+        aromas: ["afrutado", "rosas", "dulce"],
+		precio: 83.3
+      },
+	   {
+        nombre: "Versace Dylan Blue Pour Femme",
+        tipo: "femenina",
+        estacion: ["verano", "primavera"],
+        ocasion: ["dia"],
+        aromas: ["afrutado", "floral", "rosas"],
+		precio: 94.8
+      },
+    ];
+
+    const aromaSelect = document.getElementById("aroma");
+    const allAromas = [...new Set(perfumes.flatMap(p => p.aromas))].sort();
+    allAromas.forEach(aroma => {
+      const option = document.createElement("option");
+      option.value = aroma;
+      option.textContent = aroma.charAt(0).toUpperCase() + aroma.slice(1);
+      aromaSelect.appendChild(option);
+    });
+
+    document.getElementById("perfumeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const fragancia = document.getElementById("fragancia").value;
+      const estacion = document.getElementById("estacion").value;
+      const ocasion = document.getElementById("ocasion").value;
+      const aroma = document.getElementById("aroma").value;
+
+      const coincidencias = perfumes.filter(p =>
+        p.tipo === fragancia &&
+        (p.estacion.includes(estacion) || p.estacion.length === 0) &&
+        (p.ocasion.includes(ocasion) || p.ocasion.length === 0) &&
+        p.aromas.includes(aroma)
+      );
+
+      const resultado = document.getElementById("resultado");
+      if (coincidencias.length > 0) {
+        const ordenados = coincidencias.sort((a, b) => b.precio - a.precio);
+        resultado.innerHTML = "<ol>" + ordenados.map(p => `<li>${p.nombre} - $${p.precio}</li>`).join("") + "</ol>";
+      } else {
+        resultado.textContent = "No encontramos una coincidencia exacta. ¡Probá otra combinación!";
+      }
+    });
+  </script>
+   <div class="result" id="resultado"></div>
+  <p style="text-align: center; margin-top: 30px;">
+    Seguinos en 
+    <a href="https://www.instagram.com/dessire.perfumes/" target="_blank" style="color: white;">
+      Instagram
+    </a>
+  </p>
+</body>
+</html>
